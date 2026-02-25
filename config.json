@@ -1,0 +1,58 @@
+{
+  "buttons": {
+    "button1": {
+      "label": "Terminal",
+      "key": "cmd+a",
+      "description": "Open terminal"
+    },
+    "button2": {
+      "label": "bicik",
+      "key": "3",
+      "description": "Play or pause media"
+    },
+    "button3": {
+      "label": "Volume Up",
+      "key": "volumeup",
+      "description": "Increase system volume"
+    },
+    "button4": {
+      "label": "Volume Down",
+      "key": "volumedown",
+      "description": "Decrease system volume"
+    },
+    "button5": {
+      "label": "Mute",
+      "key": "volumemute",
+      "description": "Toggle mute"
+    },
+    "button6": {
+      "label": "Screenshot",
+      "key": "ctrl+shift+s",
+      "description": "Take a screenshot"
+    },
+    "button7": {
+      "label": "Lock Screen",
+      "key": "super+l",
+      "description": "Lock the screen"
+    },
+    "button8": {
+      "label": "Custom Action",
+      "key": "ctrl+alt+f1",
+      "description": "User-defined shortcut"
+    },
+    "button9": {
+      "label": "New Button",
+      "key": "5",
+      "description": "zxc"
+    },
+    "button10": {
+      "label": "New Button",
+      "key": "d",
+      "description": "asdasd"
+    }
+  },
+  "settings": {
+    "debounceMs": 150,
+    "allowRemoteConfig": true
+  }
+}

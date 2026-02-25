@@ -1,0 +1,22 @@
+{
+  "name": "dumbdeck-hub",
+  "version": "1.0.0",
+  "description": "Raspberry Pi WebSocket hub for DumbDeck",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build:ui": "cd ui && npm install && npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cors": "^11.2.0",
+    "@fastify/static": "^9.0.0",
+    "fastify": "^5.7.4",
+    "socket.io": "^4.8.3",
+    "ws": "^8.19.0"
+  }
+}
