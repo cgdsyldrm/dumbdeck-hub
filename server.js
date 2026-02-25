@@ -163,7 +163,10 @@ wss.on('connection', (ws, req) => {
       }
 
       if (data.buttons && typeof data.buttons === 'object') {
-        config.buttons = { ...config.buttons, ...data.buttons }
+        config.buttons = data.buttons
+        if (data.grid && typeof data.grid === 'object') {
+          config.grid = data.grid
+        }
       } else if (data.buttonId && data.key) {
         const { buttonId, key, label, description } = data
         config.buttons[buttonId] = {
