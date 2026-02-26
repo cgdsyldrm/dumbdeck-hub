@@ -1,8 +1,40 @@
 {
-  "buttons": {},
+  "buttons": {
+    "button1": {
+      "label": "Volume Up",
+      "key": "volumeup",
+      "description": "a"
+    },
+    "button2": {
+      "label": "Volume Down",
+      "key": "volumedown",
+      "description": ""
+    },
+    "button3": {
+      "label": "Mute",
+      "key": "volumemute",
+      "description": ""
+    },
+    "button4": {
+      "label": "Play / Pause",
+      "key": "media_play_pause",
+      "description": ""
+    },
+    "button5": {
+      "label": "Lock Screen",
+      "key": "super+l",
+      "description": ""
+    },
+    "button6": {
+      "label": "Lock Screen",
+      "key": "super+l",
+      "description": ""
+    }
+  },
   "settings": {
     "debounceMs": 150,
-    "allowRemoteConfig": true
+    "allowRemoteConfig": true,
+    "adminToken": ""
   },
   "grid": {
     "cols": 3,

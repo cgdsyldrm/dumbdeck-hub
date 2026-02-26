@@ -28,6 +28,12 @@ function saveConfig(data) {
   writeFileSync(CONFIG_PATH, JSON.stringify(data, null, 2), 'utf-8')
 }
 
+/** Returns the required admin token, or null if auth is disabled. */
+function getAdminToken() {
+  const token = loadConfig().settings?.adminToken
+  return token && typeof token === 'string' && token.trim() !== '' ? token.trim() : null
+}
+
 // ── Client registry ────────────────────────────────────────────────────────────
 // role → Set<WebSocket>
 const rooms = { desktop: new Set(), button_ui: new Set(), admin: new Set() }
@@ -88,6 +94,7 @@ wss.on('connection', (ws, req) => {
   const ip = req.socket.remoteAddress
   let clientRole = 'unknown'
   let clientId = Math.random().toString(36).slice(2, 8)
+  let isAdmin = false
 
   console.info(`[ws] connected  id=${clientId}  ip=${ip}`)
 
@@ -110,8 +117,18 @@ wss.on('connection', (ws, req) => {
 
     // ── join_room ──────────────────────────────────────────────────────────────
     if (event === 'join_room') {
-      const { role } = data
+      const { role, token } = data
       if (role && rooms[role]) {
+        // Admin room requires a valid token (if one is configured)
+        if (role === 'admin') {
+          const required = getAdminToken()
+          if (required && token !== required) {
+            console.warn(`[ws] id=${clientId} rejected from admin room — invalid token`)
+            safeSend(ws, JSON.stringify({ event: 'auth_error', data: { message: 'Invalid admin token.' } }))
+            return
+          }
+          isAdmin = true
+        }
         // Remove from previous room
         for (const room of Object.values(rooms)) room.delete(ws)
         clientRole = role
@@ -120,6 +137,7 @@ wss.on('connection', (ws, req) => {
         safeSend(ws, JSON.stringify({ event: 'room_joined', data: { role } }))
         if (role === 'desktop') {
           broadcast('button_ui', { event: 'listener_status', data: { connected: true } })
+          broadcast('admin', { event: 'listener_status', data: { connected: true } })
         }
       }
       return
@@ -155,6 +173,11 @@ wss.on('connection', (ws, req) => {
     // Payload: { event: "update_config", data: { buttonId: "button1", key: "ctrl+shift+n" } }
     //      OR: { event: "update_config", data: { buttons: { ... } } }
     if (event === 'update_config') {
+      if (!isAdmin) {
+        safeSend(ws, JSON.stringify({ event: 'error', data: { message: 'update_config: admin access required.' } }))
+        return
+      }
+
       const config = loadConfig()
 
       if (!config.settings?.allowRemoteConfig) {
